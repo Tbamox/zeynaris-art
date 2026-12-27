@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeynaris — Artiste indépendante</title>
+<meta name="description" content="Zeynaris, artiste indépendante : peintures cosmiques et paysages, kitsune, marque-pages aquarellés et dessins.">
+<meta name="theme-color" content="#12070a">
+<meta name="author" content="Zeynaris">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Zeynaris">
+<meta property="og:title" content="Zeynaris, artiste indépendante">
+<meta property="og:description" content="Peintures cosmiques et paysages, dessins sur tablette graphique, marque-pages aquarellés et créations florales.">
+<!-- ✏️ ADRESSE DU SITE : remplacez « VOTRE-SITE » par votre adresse réelle (ex. https://zeynaris.fr) dans les 3 lignes ci-dessous
+     (canonical, og:url, og:image). Les aperçus de partage exigent une adresse complète ; mettez aussi images/apercu.jpg en ligne. -->
+<link rel="canonical" href="https://VOTRE-SITE/">
+<meta property="og:url" content="https://VOTRE-SITE/">
+<meta property="og:image" content="https://VOTRE-SITE/assets/images/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zeynaris : un loup hurle devant une lune, entouré de cerisiers en fleurs">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312070a'/%3E%3Ccircle cx='30' cy='32' r='18' fill='%23c9a46a'/%3E%3Ccircle cx='38' cy='28' r='16' fill='%2312070a'/%3E%3C/svg%3E">
+
+<!-- MODE D'EMPLOI
+     • Œuvres, titres, descriptions poétiques : data.js (un bloc par œuvre)
+     • Couleurs et mise en page : style.css (variables au début)
+     • Textes d'accueil, démarche, contact, expositions : ce fichier (repères ✏️)
+     • Images : dossier assets/images/ (grandes images, miniatures dans oeuvres/min/)
+     • Comportement (menu, galerie, visionneuse, formulaire) : main.js -->
+
+<!-- Polices : Cormorant Garamond (titres), Plus Jakarta Sans (texte), Pinyon Script (nom de l'artiste) ; des polices de secours sont prévues -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Plus+Jakarta+Sans:wght@400&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<!-- EN-TÊTE ET NAVIGATION -->
+<header class="entete">
+  <a class="logo" href="#accueil">Zeynaris</a>
+  <button class="burger" aria-label="Ouvrir ou fermer le menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <ul>
+      <li><a href="#galerie">Créations</a></li>
+      <li><a href="#apropos">Démarche</a></li>
+      <li><a href="#evenements">Expositions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenu" tabindex="-1">
+<!-- ACCUEIL : la bannière est assets/images/hero.webp (remplaçable) -->
+<section class="hero" id="accueil">
+  <div class="petales" id="petales" aria-hidden="true"></div>
+  <div>
+    <img class="hero__img" src="assets/images/hero.webp" width="1400" height="745" fetchpriority="high" decoding="async" alt="Zeynaris : un loup hurle devant une lune, entouré de cerisiers en fleurs">
+    <h1 class="hero__sig"><span class="sr-only">Zeynaris, </span>Artiste indépendante</h1>
+    <!-- ✏️ ACCROCHE : à valider ou réécrire avec ses mots -->
+    <p class="hero__accroche">Des lunes couleur de sang, des galaxies qui respirent, des cerisiers qui s’effeuillent : je peins ce que la nuit murmure.</p>
+    <a class="btn" href="#galerie">Entrer dans l’univers</a>
+  </div>
+</section>
+
+<!-- GALERIE : générée par main.js à partir de data.js (ajoutez vos œuvres dans data.js) -->
+<section id="galerie" aria-labelledby="t-galerie">
+  <div class="conteneur">
+    <h2 id="t-galerie">Créations</h2>
+    <div class="orn">✦</div>
+    <p class="intro">Des éclats de ciel, de forêts et de rêves, posés un à un sur la toile. Choisissez un style, puis effleurez une œuvre pour la voir de plus près.</p>
+    <div class="onglets" id="onglets" role="tablist" aria-label="Styles de création"></div>
+    <div class="filtres" id="filtres" role="group" aria-label="Filtrer par thème"></div>
+    <div class="grille" id="grille" role="tabpanel"></div>
+    <noscript><p class="intro">La galerie demande JavaScript. Pour découvrir les créations, écrivez-moi par email ou sur Instagram.</p></noscript>
+  </div>
+</section>
+
+<!-- DÉMARCHE -->
+<section class="apropos" id="apropos" aria-labelledby="t-demarche">
+  <div class="apropos__texte">
+    <h2 id="t-demarche">Démarche</h2>
+    <div class="orn">✦</div>
+    <!-- ✏️ TEXTES À RÉÉCRIRE : parcours, inspirations, façon de créer -->
+    <p>Je peins à la tombée du jour, quand la lumière hésite encore entre l’ombre et les étoiles. Sur la toile naissent des galaxies qui tournent comme des rêves, des renards gardiens de la lune, des forêts qui rougissent avec l’automne.</p>
+    <p class="citation">Chaque toile est une porte entrouverte sur un autre ciel.</p>
+    <p>Mon univers se nourrit du cosmos, des saisons et des légendes du Japon. L’acrylique pour les nuits profondes, l’aquarelle pour la douceur des marque-pages, le dessin pour les silhouettes qui dansent sur l’eau : autant de façons de retenir ce qui passe.</p>
+
+    <div class="evenements" id="evenements">
+      <h3>Événements &amp; Expositions</h3>
+      <ul>
+        <!-- ✏️ EXEMPLES : remplacez dates, lieux et descriptions, puis supprimez les <em class="tag">exemple</em> -->
+        <li><time>12–13 déc. 2026</time><div><strong>Marché de Noël des créateurs</strong><em class="tag">exemple</em><span class="lieu">Halle aux Grains, Ville</span><span class="desc">Toiles, marque-pages aquarellés et créations florales, à offrir ou à garder.</span></div></li>
+        <li><time>21 févr. 2027</time><div><strong>Salon des arts d’hiver</strong><em class="tag">exemple</em><span class="lieu">Espace culturel Les Tilleuls, Ville</span><span class="desc">Exposition collective : une série de galaxies peintes à l’acrylique.</span></div></li>
+        <li><time>3–4 avr. 2027</time><div><strong>Marché de printemps, cerisiers en fleurs</strong><em class="tag">exemple</em><span class="lieu">Jardin des Arts, Ville</span><span class="desc">Marque-pages floraux, papillons de papier et tableaux d’inspiration japonaise.</span></div></li>
+        <li><time>19 juin 2027</time><div><strong>Nuit des étoiles</strong><em class="tag">exemple</em><span class="lieu">Médiathèque municipale, Ville</span><span class="desc">Exposition de toiles cosmiques et lecture sous la lune.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="t-contact">
+  <div class="conteneur contact__grille">
+    <div class="coordonnees">
+      <h2 id="t-contact">Contact</h2>
+      <div class="orn">✦</div>
+      <p class="intro">Un mot, une question, l’envie de voir une toile de plus près ? Écrivez-moi : je vous répondrai avec plaisir.</p>
+      <p>Email : <a id="email" href="mailto:yseleroy09@gmail.com">yseleroy09@gmail.com</a> <button class="lien-btn" id="copier" type="button">Copier l’adresse</button> <span class="retour" id="copie-retour" role="status"></span></p>
+      <p>Instagram : <a href="https://www.instagram.com/zeynaris_/" target="_blank" rel="noopener">@Zeynaris_</a></p>
+      <img class="carte" src="assets/images/carte-de-visite.webp" width="1100" height="585" alt="Carte de visite de Zeynaris avec QR code Instagram" loading="lazy">
+    </div>
+
+    <!-- FORMULAIRE
+         Netlify : gardez data-netlify="true" (rien d'autre à faire une fois le site déployé sur Netlify).
+         GitHub Pages : créez un formulaire gratuit sur formspree.io et remplacez VOTRE_ID dans action.
+         Sans réglage, le bouton ouvre le logiciel de mail du visiteur (solution de secours). -->
+    <form id="formulaire" name="contact" aria-describedby="confid" novalidate method="POST" action="https://formspree.io/f/VOTRE_ID" data-netlify="true" netlify-honeypot="piege">
+      <input type="hidden" name="form-name" value="contact">
+      <label class="piege" aria-hidden="true">Ne pas remplir <input name="piege" tabindex="-1" autocomplete="off"></label>
+      <label>Nom <input name="nom" required maxlength="80" autocomplete="name"></label>
+      <label>Email <input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+      <label>Sujet (facultatif) <input name="sujet" maxlength="120" autocomplete="off"></label>
+      <label>Message <textarea name="message" required maxlength="2000"></textarea></label>
+      <button class="btn" type="submit">Envoyer le message</button>
+      <!-- ✏️ Adaptez cette mention à votre façon de traiter les messages -->
+      <p class="confid" id="confid">Vos données servent uniquement à répondre à votre message ; elles ne sont pas partagées.</p>
+      <p class="retour" id="retour" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© <span id="annee"></span> Zeynaris, artiste indépendante. Ces créations restent la propriété de leur autrice.</span>
+  <span><button class="lien-btn" id="partager" type="button">Partager le site</button> <span id="partage-retour" role="status"></span></span>
+  <span class="credit">Site conçu sur mesure</span>   <!-- ✏️ ajoutez ici le nom de la personne qui a créé le site, si vous le souhaitez -->
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visionneuse d'image">
+  <button class="lb-btn lb-fermer" data-act="fermer" aria-label="Fermer">×</button>
+  <button class="lb-btn lb-prec" data-act="prec" aria-label="Œuvre précédente">‹</button>
+  <img id="lb-img" alt="">
+  <div class="lightbox__legende" id="lb-legende" aria-live="polite"></div>
+  <p class="lb-compteur" id="lb-compteur"></p>
+  <button class="lien-btn" data-act="info" type="button">Demander des renseignements sur cette œuvre</button>
+  <button class="lb-btn lb-suiv" data-act="suiv" aria-label="Œuvre suivante">›</button>
+</div>
+
+</body>
+</html>

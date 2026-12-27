@@ -1,0 +1,147 @@
+/* style.css : apparence du site (couleurs et réglages au début, section 1) */
+/* ===== 1. COULEURS ET RÉGLAGES (modifiables ici) ===== */
+:root{
+  color-scheme:dark;
+  --nuit:#12070a;      /* fond principal : noir bordeaux */
+  --nuit2:#1b0b0f;     /* fond des sections alternées */
+  --rouge:#a32635;     /* rouge cerisier (pétales) */
+  --bordeaux:#4a0f18;
+  --or:#c9a46a;        /* doré : filets et accents */
+  --creme:#f3e8d8;     /* texte principal */
+  --gris:#cfc0b2;      /* texte secondaire (contraste renforcé) */
+  --erreur:#e8a0a8;
+  --filet:rgba(201,164,106,.3);   /* fins traits dorés */
+  --vit:.25s;                     /* vitesse commune des transitions */
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Plus Jakarta Sans",system-ui,sans-serif;
+  --script:"Pinyon Script","Snell Roundhand","Brush Script MT",cursive;
+  --marge:clamp(1.25rem,5vw,4rem);
+}
+
+/* ===== 2. BASE ET COMPOSANTS COMMUNS ===== */
+*{box-sizing:border-box;margin:0}
+html{background:var(--nuit);scroll-padding-top:4.5rem;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--nuit);color:var(--creme);font:400 1.02rem/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+main:focus{outline:none}
+h2,h3{font-family:var(--serif);font-weight:300;line-height:1.15}
+h2{font-size:clamp(2.2rem,5vw,3.4rem);font-style:italic;margin-bottom:.4rem}
+section{padding:clamp(4.5rem,10vw,8rem) var(--marge)}
+.conteneur{max-width:74rem;margin:0 auto}
+.intro{color:var(--gris);max-width:34rem;margin-bottom:2.5rem}
+.orn{display:flex;align-items:center;gap:.8rem;color:var(--or);margin:.2rem 0 1.4rem;max-width:12rem}   /* filet doré + étoile sous les titres */
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--or))}
+.orn::after{transform:scaleX(-1)}
+.btn{display:inline-block;padding:.75rem 1.8rem;border:1px solid var(--or);font-size:.95rem;text-decoration:none;transition:background var(--vit),color var(--vit)}
+.lien-btn{border-bottom:1px solid var(--or);color:var(--gris);padding:.4rem 0}
+.tag{font:.72rem var(--sans);color:var(--gris);border:1px solid var(--filet);padding:0 .45rem;margin-left:.6rem;vertical-align:middle}
+.evitement{position:absolute;left:-9999px;top:.5rem;z-index:60;background:var(--creme);color:var(--nuit);padding:.6rem 1rem}
+.evitement:focus{left:.5rem}
+
+/* ===== 3. EN-TÊTE ET NAVIGATION ===== */
+.entete{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.7rem var(--marge);background:rgba(18,7,10,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--filet)}
+.logo{font-family:var(--script);font-size:2rem;text-decoration:none;line-height:1}
+.nav ul{list-style:none;display:flex;gap:2rem;padding:0}
+.nav a{text-decoration:none;font-size:.95rem;color:var(--gris);padding-bottom:.2rem;transition:color var(--vit)}
+.nav a[aria-current="true"]{color:var(--creme);box-shadow:0 1px 0 var(--or)}   /* section visible à l'écran */
+.burger{display:none;padding:.5rem}
+@media (max-width:720px){
+  .burger{display:block}
+  .nav{position:absolute;top:100%;left:0;right:0;background:var(--nuit);border-bottom:1px solid var(--filet);display:none;padding:1rem var(--marge)}
+  .nav.ouvert{display:block}
+  .nav ul{flex-direction:column;gap:1rem}
+}
+
+/* ===== 4. ACCUEIL : bannière, filet doré, pétales ===== */
+.hero{position:relative;min-height:100svh;padding:6rem var(--marge) 3rem;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--bordeaux) 0,var(--nuit) 70%)}
+.hero::after{content:"";position:absolute;inset:.9rem;border:1px solid var(--filet);pointer-events:none}
+.hero__img{width:min(100%,64rem);margin:0 auto;-webkit-mask-image:radial-gradient(ellipse at center,#000 60%,transparent 98%);mask-image:radial-gradient(ellipse at center,#000 60%,transparent 98%)}
+.hero__sig{font-family:var(--script);font-size:clamp(1.8rem,4.5vw,2.8rem);color:var(--or);font-weight:400;margin-top:.5rem}
+.hero__accroche{font:italic 300 clamp(1.15rem,2.4vw,1.5rem)/1.5 var(--serif);max-width:36rem;margin:.6rem auto 1.8rem}
+.petales{position:absolute;inset:0;pointer-events:none}
+.petale{position:absolute;top:-5%;width:var(--t);height:calc(var(--t)*1.35);background:var(--rouge);opacity:.7;border-radius:100% 0 100% 0;animation:chute var(--d) linear var(--r) infinite}
+.petales.pause .petale{animation-play-state:paused}
+@keyframes chute{from{transform:translate(0,-10vh) rotate(0)}50%{transform:translate(4rem,55vh) rotate(180deg)}to{transform:translate(-2rem,112vh) rotate(380deg)}}
+
+/* ===== 5. GALERIE : colonnes « maçonnerie », chaque œuvre garde ses proportions ===== */
+.onglets{display:flex;flex-wrap:wrap;gap:.2rem 2rem;margin-bottom:1.5rem;border-bottom:1px solid var(--filet)}
+.onglet{margin-bottom:-1px;padding:.6rem 0;border-bottom:2px solid transparent;color:var(--gris);font:italic 300 clamp(1.3rem,3.4vw,1.7rem)/1.2 var(--serif);transition:color var(--vit),border-color var(--vit)}
+.onglet[aria-selected="true"]{color:var(--creme);border-color:var(--or)}
+.onglet .nb{margin-left:.3rem;font:.7rem var(--sans);vertical-align:super}   /* nombre d'œuvres */
+.filtres{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 1.5rem;margin-bottom:2.5rem}
+.filtre-titre{font:italic 300 1.1rem var(--serif);color:var(--or);min-width:4.2rem}
+.filtres button{color:var(--gris);padding:.5rem 0;border-bottom:1px solid transparent;transition:color var(--vit)}
+.filtres button[aria-pressed="true"]{color:var(--creme);border-color:var(--or)}
+.compte{color:var(--gris);font-size:.85rem;min-height:1.5em;margin:-.8rem 0 1.6rem}
+.grille{columns:16rem 3;column-gap:2rem}
+.oeuvre{display:block;width:100%;break-inside:avoid;margin:0 0 2.5rem;text-align:left}
+.oeuvre[hidden]{display:none}
+.oeuvre img{width:100%;border:1px solid var(--filet);transition:border-color var(--vit),transform var(--vit)}
+.oeuvre.etroit img{width:min(100%,11rem)}   /* marque-pages : étroits et hauts */
+.oeuvre h3{font-size:1.35rem;margin-top:.8rem}
+.legende{font-size:.9rem;color:var(--gris);line-height:1.5}
+.legende .cat{color:var(--creme)}
+.mention{font:italic 400 1rem var(--serif);color:var(--or)}
+
+/* Lightbox (visionneuse) */
+.lightbox{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:3.5rem 1rem 1rem;overflow-y:auto;background:rgba(10,4,6,.97);touch-action:pan-y pinch-zoom}
+.lightbox.ouverte{display:flex;animation:fondu var(--vit)}
+@keyframes fondu{from{opacity:0}}
+.lightbox img{max-height:min(56svh,46rem);max-width:min(100%,60rem);object-fit:contain;border:1px solid var(--filet)}
+.lightbox__legende{text-align:center;max-width:36rem}
+.lightbox__legende strong{font:italic 300 1.6rem var(--serif);display:block}
+.histoire{display:block;margin:.6rem 0 .8rem;font:italic 300 1.2rem/1.5 var(--serif)}   /* l'histoire de l'œuvre dans la visionneuse */
+.lb-compteur{color:var(--gris);font-size:.85rem}
+.lb-btn{position:absolute;font-size:2.2rem;line-height:1;color:var(--or);padding:.75rem}
+.lb-fermer{top:.5rem;right:.75rem}
+.lb-prec,.lb-suiv{top:50%;transform:translateY(-50%);background:rgba(10,4,6,.6)}
+.lb-prec{left:.25rem}.lb-suiv{right:.25rem}
+
+/* ===== 6. DÉMARCHE ET EXPOSITIONS ===== */
+.apropos{background:var(--nuit2);border-block:1px solid var(--filet)}
+.apropos__texte{max-width:42rem;margin:0 auto}
+.apropos p+p{margin-top:1rem}
+.citation{font-family:var(--script);font-size:clamp(1.8rem,4vw,2.6rem);color:var(--or);line-height:1.25;margin:1.8rem 0}
+.evenements{margin-top:3.5rem}
+.evenements h3{font-size:1.7rem;font-style:italic;margin-bottom:.8rem}
+.evenements ul{list-style:none;padding:0}
+.evenements li{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.9rem 0;border-top:1px solid var(--filet)}
+.evenements time{color:var(--or)}
+.evenements strong{font:italic 400 1.25rem var(--serif)}
+.evenements .lieu{display:block;color:var(--or);font-size:.92rem}
+.evenements .desc{display:block;color:var(--gris);font-size:.95rem}
+@media (max-width:480px){.evenements li{grid-template-columns:1fr;gap:0}}
+
+/* ===== 7. CONTACT ET PIED DE PAGE ===== */
+.contact__grille{display:grid;gap:3rem}
+@media (min-width:800px){.contact__grille{grid-template-columns:1fr 1fr;gap:5rem;align-items:start}}
+.coordonnees p{margin-bottom:.8rem}
+.coordonnees a{text-underline-offset:.25em;text-decoration-color:var(--or)}
+.carte{width:100%;margin-top:2rem;border:1px solid var(--filet)}
+form{display:grid;gap:1.25rem}
+label{display:grid;gap:.3rem;font-size:.9rem;color:var(--gris)}
+input,textarea{font:inherit;color:var(--creme);background:transparent;border:0;border-bottom:1px solid var(--or);border-radius:0;padding:.5rem 0}
+input:focus,textarea:focus{outline:0;border-color:var(--creme)}
+textarea{resize:vertical;min-height:7rem}
+[aria-invalid="true"]{border-color:var(--erreur)}
+.piege{position:absolute;left:-9999px}   /* champ anti-spam invisible */
+.retour{min-height:1.5rem;color:var(--or)}
+.retour.ok,.retour.erreur{padding-left:.8rem;border-left:2px solid}   /* retour bien visible après l'envoi */
+.retour.erreur{color:var(--erreur)}
+.confid{font-size:.85rem;color:var(--gris)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1.5rem;padding:2rem var(--marge);border-top:1px solid var(--filet);color:var(--gris);font-size:.9rem}
+.credit{font:italic 400 1rem var(--serif)}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* texte pour lecteurs d'écran */
+
+/* ===== 8. SURVOLS (souris uniquement, pour ne pas rester « collés » au toucher) ===== */
+@media (hover:hover){
+  .btn:hover{background:var(--or);color:var(--nuit)}
+  .nav a:hover,.onglet:hover,.filtres button:hover,.lien-btn:hover{color:var(--creme)}
+  .oeuvre:hover img{border-color:var(--or);transform:translateY(-3px)}
+}
+@media (prefers-reduced-motion:reduce){.petales{display:none}*{transition:none!important;animation:none!important}}
